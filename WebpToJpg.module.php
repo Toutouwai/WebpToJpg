@@ -86,7 +86,11 @@ class WebpToJpg extends WireData implements Module, ConfigurableModule {
 
 			$image = imagecreatefromwebp($filename);
 			imagejpeg($image, $new_filename, $this->quality);
-			imagedestroy($image);
+			// Only PHP < 8.0 uses resources; on 8+ GD images are freed automatically
+			if(is_resource($image)) {
+				imagedestroy($image);
+			}
+			unset($image);
 
 		}
 
